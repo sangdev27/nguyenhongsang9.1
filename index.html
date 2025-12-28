@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cố Đô Huế - Di sản Văn hóa Thế giới</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Philosopher:wght@400;700&family=Cormorant+Garamond:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .page-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 40px);
+        }
+
+        .brochure-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 1400px;
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 50px 120px rgba(0,0,0,0.7);
+        }
+
+        @media (min-width: 992px) {
+            .brochure-container { flex-direction: row; }
+        }
+
+        .panel {
+            width: 100%;
+            min-height: 700px;
+        }
+
+@media (min-width: 992px) {
+    .panel {
+        height: auto;      /* ❗ bỏ chiều cao cứng */
+        min-height: 750px; /* vẫn giữ form brochure */
+    }
+}
+
+
+        .panel-content {
+            padding: 50px 40px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= TRANG 1 – GIỮ NGUYÊN ================= */
+
+        .cover-panel {
+            background:
+                linear-gradient(rgba(26,26,46,0.65),rgba(22,33,62,0.75)),
+                url('https://ticotravel.com.vn/wp-content/uploads/2022/06/co-do-hue-4-1.jpg') center/cover no-repeat;
+            color: #fff;
+        }
+
+        .cover-content {
+            text-align: center;
+            margin: auto 0;
+        }
+
+        .cover-ornament {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 40px;
+            border: 3px solid #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cover-ornament::before {
+            content: '◆';
+            color: #d4af37;
+            font-size: 28px;
+        }
+
+        .cover-title {
+            font-family: 'Philosopher', sans-serif;
+            font-size: 56px;
+            letter-spacing: 8px;
+            color: #d4af37;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .cover-title { font-size: 80px; letter-spacing: 16px; }
+        }
+
+        .cover-divider {
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(to right,transparent,#d4af37,transparent);
+            margin: 30px auto;
+        }
+
+        .cover-subtitle {
+            font-size: 14px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .cover-year {
+            margin-top: 40px;
+            letter-spacing: 8px;
+            font-size: 20px;
+        }
+
+        /* ================= TRANG 2 & 3 ================= */
+
+        .content-panel {
+            background: linear-gradient(to bottom,#fdfdfb,#f9f7f2);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            letter-spacing: 2px;
+        }
+
+        .page-subtitle {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #8b7355;
+            text-transform: uppercase;
+        }
+
+        .title-ornament {
+            width: 80px;
+            height: 3px;
+            background: #d4af37;
+            margin: 20px auto 0;
+        }
+
+        .text-content {
+            font-size: 15px;
+            line-height: 1.9;
+            text-align: justify;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .section-title {
+            margin: 30px 0 15px;
+            padding-left: 15px;
+            border-left: 4px solid #d4af37;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+        }
+
+        .content-list {
+            list-style: none;
+        }
+
+        .list-item {
+            margin-bottom: 14px;
+            padding-left: 26px;
+            position: relative;
+            line-height: 1.8;
+        }
+
+        .list-item::before {
+            content: '❖';
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+        }
+
+        .badge-unesco {
+            display: inline-block;
+            background: #1e3a8a;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin: 15px 0;
+        }
+
+        .highlight-text {
+            background: rgba(212,175,55,0.15);
+            padding: 20px;
+            border-left: 4px solid #d4af37;
+            border-radius: 8px;
+            font-style: italic;
+            margin: 25px 0;
+        }
+
+        /* ===== FIX LỖI Ở ĐÂY ===== */
+        .gallery-img {
+            display: block;
+            margin: 25px auto;
+            max-width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform .3s ease;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+
+        .quote-section {
+            margin-top: 35px;
+            padding: 35px;
+            background: linear-gradient(135deg,#1a1a2e,#16213e);
+            border-radius: 12px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .quote-title {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .quote-text {
+            font-style: italic;
+            line-height: 1.8;
+        }
+.content-panel {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* Tiêu đề trang */
+.content-panel .page-title {
+    font-family: 'Philosopher', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+/* Phụ đề */
+.content-panel .page-subtitle {
+    font-family: 'Philosopher', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+    </style>
+</head>
+
+<body>
+<div class="page-wrapper">
+<div class="brochure-container">
+
+    <!-- TRANG 1 -->
+    <div class="panel cover-panel">
+        <div class="panel-content">
+            <div class="cover-content">
+                <div class="cover-ornament"></div>
+                <h1 class="cover-title">CỐ ĐÔ<br>HUẾ</h1>
+                <div class="cover-divider"></div>
+                <p class="cover-subtitle">Di sản văn hóa thế giới</p>
+                <p class="cover-subtitle">UNESCO 1993</p>
+                <div class="cover-divider"></div>
+                <p class="cover-year">1802 — 1945</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRANG 2 -->
+    <div class="panel content-panel">
+        <div class="panel-content">
+            <div class="page-header">
+                <h2 class="page-title">Giới thiệu chung</h2>
+                <p class="page-subtitle">Kinh đô triều Nguyễn</p>
+                <div class="title-ornament"></div>
+            </div>
+
+            <p class="text-content">
+                Cố đô Huế là kinh đô của triều Nguyễn (1802–1945), trung tâm chính trị – văn hóa của Việt Nam hơn 140 năm.
+            </p>
+
+            <span class="badge-unesco">UNESCO World Heritage 1993</span>
+
+            <img class="gallery-img"
+                 src="https://vietnam.travel/sites/default/files/inline-images/nha-nhac-cung-dinh-hue-2-edita.jpg">
+
+            <h3 class="section-title">Công trình tiêu biểu</h3>
+            <ul class="content-list">
+                <li class="list-item">Kinh thành Huế</li>
+                <li class="list-item">Hoàng thành</li>
+                <li class="list-item">Tử Cấm Thành</li>
+                <li class="list-item">Lăng tẩm các vua Nguyễn</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- TRANG 3 -->
+    <div class="panel content-panel">
+        <div class="panel-content">
+            <div class="page-header">
+                <h2 class="page-title">Văn hóa & Nghệ thuật</h2>
+                <p class="page-subtitle">Tinh hoa xứ Huế</p>
+                <div class="title-ornament"></div>
+            </div>
+
+            <div class="highlight-text">
+                Huế mang nét văn hóa trầm lắng, tinh tế, đậm dấu ấn cung đình. Nổi bật là Nhã nhạc cung đình Huế, được UNESCO công nhận là Di sản Văn hóa Phi vật thể của nhân loại. Bên cạnh đó, áo dài, nón lá bài thơ và các lễ hội truyền thống góp phần tạo nên bản sắc riêng của Cố đô Huế.
+            </div>
+
+            <img class="gallery-img"
+                 src="https://www.shutterstock.com/image-photo/aerial-view-hue-citadel-vietnam-260nw-1131889763.jpg">
+
+            <div class="quote-section">
+                <h4 class="quote-title">Huế trong lòng người</h4>
+                <p class="quote-text">
+                    “Bao giờ có dịp lại về Huế, nghe câu hò trên sông Hương…”
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+</body>
+</html>
